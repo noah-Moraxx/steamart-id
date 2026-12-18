@@ -34,3 +34,5 @@ footer{padding:22px;text-align:center;color:#94a3b8;border-top:1px solid #26354b
 .page-link strong{font-size:14px}
 .next-link{text-align:right}
 @media(max-width:520px){.detail-pagination{gap:6px}.page-link{padding:8px}.page-position{white-space:nowrap}}
+
+.page-numbers{flex-wrap:wrap;justify-content:center}.pagination{gap:8px}
