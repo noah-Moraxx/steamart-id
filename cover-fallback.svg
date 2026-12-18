@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 375">
+<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#14253b"/><stop offset="1" stop-color="#0a1220"/></linearGradient></defs>
+<rect width="800" height="375" fill="url(#g)"/>
+<g fill="none" stroke="#67e8f9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M326 128 Q304 128 293 159 L272 225 Q265 253 288 261 Q302 267 318 251 L347 224 H453 L482 251 Q498 267 512 261 Q535 253 528 225 L507 159 Q496 128 474 128 Z"/>
+<path d="M320 163v38m-19-19h38"/><circle cx="470" cy="170" r="5"/><circle cx="489" cy="190" r="5"/>
+</g><text x="400" y="316" font-family="Arial,sans-serif" font-size="21" text-anchor="middle" fill="#a8bdcf">Sampul belum tersedia</text></svg>
