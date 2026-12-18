@@ -54,16 +54,52 @@
       <div class="card-body"><span class="tag">Sandbox</span><h2><a href="game-core-keeper.html">Core Keeper</a></h2>
       <p>Eksplorasi dunia bawah tanah, bangun markas, dan kelola sumber daya.</p><div class="card-bottom"><strong>Rp215.000</strong><a class="small-btn" href="game-core-keeper.html">Detail →</a></div></div>
     </article></div>
+<nav class="pagination" aria-label="Halaman katalog">
+  <button type="button" id="catalog-prev">← Sebelumnya</button>
+  <div id="catalog-pages" class="page-numbers"></div>
+  <button type="button" id="catalog-next">Berikutnya →</button>
+</nav>
 <p id="no-results" class="intro" hidden>Game tidak ditemukan. Coba kata pencarian lain.</p></main><footer>SteaMart ID · Steam Gift & Wallet</footer><script>
-const search=document.getElementById('game-search'), genre=document.getElementById('genre-filter');
-function filterGames(){
-  const q=search.value.trim().toLowerCase();let count=0;
-  document.querySelectorAll('.game-card').forEach(card=>{
-    const show=card.dataset.search.toLowerCase().includes(q)&&(!genre.value||card.dataset.genre===genre.value);
-    card.hidden=!show;if(show)count++;
-  });
-  document.getElementById('result-count').textContent=count+' game ditemukan';
-  document.getElementById('no-results').hidden=count>0;
+const search = document.getElementById('game-search');
+const genre = document.getElementById('genre-filter');
+const cards = Array.from(document.querySelectorAll('.game-card'));
+const pageSize = 6;
+let currentPage = 1;
+function filterGames() {
+  const query = search.value.trim().toLowerCase();
+  return cards.filter(card => card.dataset.search.toLowerCase().includes(query) &&
+    (!genre.value || card.dataset.genre === genre.value));
 }
-search.addEventListener('input',filterGames);genre.addEventListener('change',filterGames);filterGames();
+function renderPage() {
+  const filtered = filterGames();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  currentPage = Math.min(currentPage, totalPages);
+  const visible = new Set(filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize));
+  cards.forEach(card => { card.hidden = !visible.has(card); });
+  document.getElementById('result-count').textContent = filtered.length + ' game ditemukan · Halaman ' + currentPage + ' dari ' + totalPages;
+  document.getElementById('no-results').hidden = filtered.length > 0;
+  document.getElementById('catalog-prev').disabled = currentPage === 1;
+  document.getElementById('catalog-next').disabled = currentPage === totalPages;
+  const numbers = document.getElementById('catalog-pages');
+  numbers.replaceChildren();
+  for (let page = 1; page <= totalPages; page++) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = page;
+    button.setAttribute('aria-label', 'Halaman ' + page);
+    if (page === currentPage) button.setAttribute('aria-current', 'page');
+    button.addEventListener('click', () => changePage(page));
+    numbers.appendChild(button);
+  }
+}
+function changePage(page) {
+  currentPage = page;
+  renderPage();
+  document.getElementById('result-count').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+search.addEventListener('input', () => { currentPage = 1; renderPage(); });
+genre.addEventListener('change', () => { currentPage = 1; renderPage(); });
+document.getElementById('catalog-prev').addEventListener('click', () => changePage(Math.max(1, currentPage - 1)));
+document.getElementById('catalog-next').addEventListener('click', () => changePage(currentPage + 1));
+renderPage();
 </script></body></html>
